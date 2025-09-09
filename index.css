@@ -1,9 +1,15 @@
 :root {
 
+    /* tools */
+    --border-props: 1px solid black;
+    /* layout */
+
+    --background-width-size: 1100px;
+
     /* fonts */
         /* Anek Telugu  */
     --heading-font: "Anek Telugu", sans-serif;
-    --body-font: "Roboto", sans-serif; 
+    --body-font: "Roboto", sans-serif;
 
     /* font sizes */
 
@@ -19,6 +25,7 @@
 
     --subtitle-size: 1rem;
     --button-size: 1rem;
+    --a-size: 1rem;
 
     /* heights */
 
@@ -59,7 +66,7 @@
     --secondary-text-dark: #444444;
 
     --primary-button-hover-color1:#6d7a88;
-    --button-hover-color2:;
+    /* --button-hover-color2:; */
 
 
  
@@ -79,15 +86,19 @@
 
     /* animation speeed */
 
+
     --speed-slow: .9s;
     --speed-normal: .4s;
     --speed-fast: .25s;
 
+    /* button transform */
+
+    --button-hover-transition-props: background-color var(--speed-slow) ease;
 }
 
 
 * {
-    background-color: var(--background-light);
+    background-color: var(--primary-color);
     /* background-color: var(--background-dark); */
     
 }
@@ -99,11 +110,61 @@ body {
     padding: var(--spacing-xsmall) 0 0 0;
     box-sizing: border-box;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
     font-size: 1.25rem;
     font-family: var(--body-font);
     color: var(--primary-text-color-dark);
 }
 
+.nav-container {
+
+    width: 100%;
+    max-width: var(--background-width-size);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.nav-container .nav-menu {
+    text-transform: capitalize;
+    list-style: none;
+    padding: 0;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.nav-menu li {
+    margin: 0 var(--spacing-xsmall);
+}
+
+.nav-menu a {
+    font-size: var(--a-size);
+    font-weight: var(--font-weight-small-bold);
+    text-decoration: none;
+    color: var(--primary-text-color-light);
+   
+}
+.nav-menu a:hover {
+    text-decoration: underline;
+    color: var(--primary-text-color-light);
+}
+
+nav.nav-container .navbar-button {
+    background-color: rgba(250, 250, 250, .25);
+    transition: var(--button-hover-transition-props);
+}
+
+nav.nav-container .navbar-button:hover {
+    background-color: rgba(250, 250, 250, .5);
+}
 
 h1, h2, h3, h4, h5, h6 {
 
@@ -203,16 +264,13 @@ a:hover {
     border: none;
     border-radius: 20px;
     
-
-  
-    
 }
 
 .primary-button {
     color: var(--primary-text-color-light);
     padding: var(--spacing-xsmall) var(--spacing-medium);
     background-color: var(--accent-color1);
-    transition: background-color var(--speed-normal) ease;
+    transition: var(--button-hover-transition-props);
 }
 
 .primary-button:hover {
@@ -241,6 +299,7 @@ a:hover {
 }
 
 .with-icon > img {
+    background-color: transparent;
     transition: transform var(--speed-normal) ease;
 }
 
