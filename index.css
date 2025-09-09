@@ -1,0 +1,249 @@
+:root {
+
+    /* fonts */
+        /* Anek Telugu  */
+    --heading-font: "Anek Telugu", sans-serif;
+    --body-font: "Roboto", sans-serif; 
+
+    /* font sizes */
+
+    --h1-size: 3.5rem;
+    --h2-size: 3rem;
+    --h3-size: 2.5rem;
+    --h4-size: 2rem;
+    --h5-size: 1.5rem;
+    --h6-size: 1rem;
+
+    --primary-p-size: 1.2rem;
+    --secondary-p-size: .8rem;
+
+    --subtitle-size: 1rem;
+    --button-size: 1rem;
+
+    /* heights */
+
+    --h1-height: 100px;
+    --h2-height: 80px;
+
+    --primary-p-height: 26px;
+    --secondary-p-height: 1rem;
+
+    --subtitle-height: 26px;
+
+    /* weights */
+
+    --font-weight-large-bold: 700;
+    --font-weight-medium-bold: 600;
+    --font-weight-small-bold: 500;
+    --font-weight-medium-light: 300;
+    --font-weight-small-light: 200;
+
+
+
+    /* colors  */
+        /* brand colors */
+    --primary-color:#6962f7;
+    --secondary-color:#62A6F7;
+
+    --accent-color1: #0a2540;
+    --accent-color2: #28C6D7;
+
+    --background-light1:#F9FAFB;
+    --background-light2: #f7f9fc;
+    --background-dark:#18181B;
+
+    --primary-text-color-light:#FFFFFF;
+    --primary-text-color-dark:#000000;
+
+    --secondary-text-light:#CCCCCC;
+    --secondary-text-dark: #444444;
+
+    --primary-button-hover-color1:#6d7a88;
+    --button-hover-color2:;
+
+
+ 
+    /* spacing */
+
+    --spacing-xsmall: .5rem;
+    --spacing-small: 1.5rem;
+    --spacing-medium: 2rem;
+    --spacing-large: 2.5rem;
+    --spacing-xlarge: 3rem;
+
+    --letter-spacing-xsmall: -1.5px;
+    --letter-spacing-small: -1px;
+    --letter-spacing-medium: -.5px;
+    --letter-spacing-large: 1px;
+    --letter-spacing-xlarge: 1.5px;
+
+    /* animation speeed */
+
+    --speed-slow: .9s;
+    --speed-normal: .4s;
+    --speed-fast: .25s;
+
+}
+
+
+* {
+    background-color: var(--background-light);
+    /* background-color: var(--background-dark); */
+    
+}
+
+body {
+
+    width: 100%;
+    margin: 0;
+    padding: var(--spacing-xsmall) 0 0 0;
+    box-sizing: border-box;
+
+    font-size: 1.25rem;
+    font-family: var(--body-font);
+    color: var(--primary-text-color-dark);
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+
+    font-family: var(--heading-font);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+
+    font-size: var(--h1-size);
+    font-weight: var(--font-weight-large-bold);
+    letter-spacing: var(--letter-spacing-small);
+    line-height: var(--h1-height);
+
+}
+
+h2 {
+    font-size: var(--h2-size);
+    font-weight: var(--font-weight-medium-bold);
+    letter-spacing: var(--letter-spacing-medium);
+    line-height: var(--h2-height);
+}
+
+h3 {
+    font-size: var(--h3-size);
+    letter-spacing: var(--letter-spacing-medium);
+}
+
+h4 {
+    font-size: var(--h4-size);
+    letter-spacing: var(--letter-spacing-large);
+}
+
+h5 {
+    font-size: var(--h5-size);
+    font-weight: var(--font-weight-medium-light);
+    letter-spacing: var(--letter-spacing-xlarge);
+}
+
+h6 {
+    font-size: var(--h6-size);
+    font-weight: var(--font-weight-small-light);  
+    letter-spacing: var(--letter-spacing-xlarge);
+}
+
+p {
+    font-size: var(--p-size);
+    line-height: var(--p-height);
+    margin: var(--spacing-medium);
+}
+
+a {
+    color:var(--primary-color);
+    text-decoration: none;
+    font-weight: var(--font-weight-small-bold);
+    transition: color .25s ease;
+    
+}
+
+a:hover {
+    color: var(--accent-color1);
+    
+}
+
+.subtitle1, .subtitle2 {
+    
+    font-family: var(--heading-font);
+    font-weight: var(--font-weight-small-bold);
+    font-size: var(--subtitle-size);
+    line-height: var(--subtitle-height);
+}
+
+.subtitle1 {
+    color: var(--primary-color);
+}
+
+.subtitle2 {
+    color: var(--accent-color2);
+}
+
+.secondary-text {
+
+    font-size: var(--secondary-p-size);
+    line-height: var(--secondary-p-height);
+    color: var(--secondary-text-light);
+    letter-spacing: var(--letter-spacing-large);
+}
+
+.primary-button, .secondary-button {
+    
+    font-size: var(--button-size);
+    font-family: var(--body-font);
+    font-weight: var(--font-weight-medium-bold);
+    letter-spacing: var(--letter-spacing-large);
+    border: none;
+    border-radius: 20px;
+    
+
+  
+    
+}
+
+.primary-button {
+    color: var(--primary-text-color-light);
+    padding: var(--spacing-xsmall) var(--spacing-medium);
+    background-color: var(--accent-color1);
+    transition: background-color var(--speed-normal) ease;
+}
+
+.primary-button:hover {
+
+    background-color: var(--primary-button-hover-color1);
+    cursor: pointer;
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: var(--accent-color1);
+    transition: all var(--speed-normal) ease;
+}
+
+.secondary-button:hover {
+    opacity: .75;
+    cursor: pointer;
+}
+
+.with-icon {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+}
+
+.with-icon > img {
+    transition: transform var(--speed-normal) ease;
+}
+
+.with-icon:hover > img {
+    transform: translateX(var(--spacing-xsmall));
+}
