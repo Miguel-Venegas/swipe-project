@@ -16,10 +16,10 @@
 
     --h1-size: 4rem;
     --h2-size: 3rem;
-    --h3-size: 2.5rem;
-    --h4-size: 2rem;
-    --h5-size: 1.5rem;
-    --h6-size: 1rem;
+    --h3-size: 1.5rem;
+    --h4-size: 1.25rem;
+    --h5-size: 1rem;
+    --h6-size: .8rem;
 
     --primary-p-size: 1.2rem;
     --secondary-p-size: .8rem;
@@ -31,7 +31,7 @@
     /* heights */
 
     --h1-height: 4rem;
-    --h2-height: 3rem;
+    --h2-height: 4rem;
 
     --primary-p-height: 2rem;
     --secondary-p-height: 1rem;
@@ -196,6 +196,8 @@ h2 {
     font-weight: var(--font-weight-medium-bold);
     letter-spacing: var(--letter-spacing-medium);
     line-height: var(--h2-height);
+
+    margin-top: var(--spacing-medium);
 }
 
 h3 {
@@ -364,6 +366,14 @@ a:hover {
 
 }
 
+.card {
+    width: 50%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+}
 
 
 /* hero styles */
@@ -395,6 +405,10 @@ a:hover {
 .button-container button.primary-button {
     margin-right: var(--spacing-xsmall);
 }
+.button-container button.primary-button:hover {
+    background-color: var(--primary-color);
+}
+
 .button-container button.secondary-button {
     margin-left: var(--spacing-xsmall);
     color: var(--third-color);
@@ -440,7 +454,6 @@ a:hover {
 
 .unified-platform h2 {
     width: 40%;
-    margin-top: var(--spacing-medium);
 }
 
 .unified-platform .two-columns {
@@ -518,4 +531,62 @@ a:hover {
 .developer-tools-grid img {
     margin: 0;
     padding: 0;
+}
+
+/* integrations section */
+
+.intergration-section {
+    width: 80%;
+    margin: 0 auto;
+    padding: var(--spacing-xlarge) 0;
+
+}
+
+
+
+.intergration-section .left-column > .secondary-text {
+    color: var(--primary-text-color-dark);
+}
+
+.intergration-section .two-columns {
+    
+    justify-content: space-between;
+   
+}
+
+.intergration-section .right-column {
+
+    width: 80%;
+    align-items: end;
+}
+
+.intergration-section .right-column img{
+ 
+    max-width: 470px;
+    margin: var(--spacing-medium) 0;
+    padding: 0;
+}
+
+.intergration-section p, h3 {
+    margin: 0;
+    padding: 0;
+}
+
+.intergration-section p {
+    padding: var(--spacing-xsmall) 0;
+}
+
+.intergration-section .left-column .card img {
+    width: 40px;
+    height: 40px;
+    margin: var(--spacing-xsmall) 0;
+}
+
+.intergration-section .primary-button {
+    margin: var(--spacing-small) 0;
+}
+
+.intergration-section .card .secondary-button {
+    padding: var(--spacing-xsmall) 0 0 0;
+   
 }
