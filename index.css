@@ -114,6 +114,11 @@
 
     --box-shadow-image: 0px 0px 15px 0px rgba(0, 0, 0, 0.5);
     --border-radius: 10px;
+
+    /* skew, translate sizes */
+
+    --neg-large-amount: -200px;
+
 }
 
 
@@ -134,6 +139,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    overflow-x: hidden;
 
     font-size: 1.25rem;
     font-family: var(--body-font);
@@ -408,8 +414,8 @@ a:hover {
 /* hero styles */
 
 .hero-section {
-    /* margin-top: var(--spacing-xlarge); */
-    /* margin-bottom: var(--spacing-xlarge); */
+   width: 80%;
+   margin: 0 auto;
 }
 
 .hero-section .two-columns {
@@ -417,12 +423,13 @@ a:hover {
 }
 
 .hero-section .left-column, .right-column {
-    width: 35%;
+    width: 50%;
 }
 
 
 .hero-section .left-column p {
     width: 90%;
+    margin-top: var(--spacing-small);
 }
 
 .hero-section .right-column img {
@@ -432,6 +439,7 @@ a:hover {
 }
 
 .button-container button.primary-button {
+    margin-top: var(--spacing-small);
     margin-right: var(--spacing-xsmall);
 }
 .button-container button.primary-button:hover {
@@ -439,6 +447,7 @@ a:hover {
 }
 
 .button-container button.secondary-button {
+    margin-top: var(--spacing-small);
     margin-left: var(--spacing-xsmall);
     color: var(--third-color);
 }
@@ -474,6 +483,7 @@ a:hover {
 .unified-platform {
     width:80%;
     margin: 0 auto;
+    background-color: var(--background-light1);
 }
 
 .unified-platform .left-column {
@@ -564,81 +574,97 @@ a:hover {
 
 /* integrations section */
 
-.intergration-section {
+.integration-section {
     width: 80%;
     margin: 0 auto;
-    padding: var(--spacing-xlarge) 0;
-    background-color: var(--accent-color1);
-
+    padding: calc(var(--spacing-xlarge) * 3) 0;
+    /* background-color: var(--accent-color1); */
+    position: relative;
 }
 
 
+.integration-section::after {
+    /* stripe across the layout */
+    content: "";
+    width: 100vw;
+    height: calc(var(--background-width-size));
 
-.intergration-section .left-column > .secondary-text {
+    position: absolute;
+    top: 0;
+    left: var(--neg-large-amount);
+    z-index: -1;
+    
+
+    background-color: var(--accent-color1);
+    transform: skewY(-5deg);
+}
+
+.integration-section .left-column > .secondary-text {
     color: var(--primary-text-color-dark);
 }
 
-.intergration-section .two-columns {
+.integration-section .two-columns {
     
     justify-content: space-between;
    
 }
 
-.intergration-section .right-column {
+.integration-section .right-column {
 
     width: 80%;
     align-items: end;
 }
 
-.intergration-section .right-column img{
+.integration-section .right-column img{
  
     max-width: 470px;
     margin: var(--spacing-medium) 0;
     padding: 0;
     border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-image);
 }
 
-.intergration-section .left-column h2, h3 {
+.integration-section .left-column h2, h3 {
     color: var(--primary-text-color-light);
     margin: 0;
     padding: 0;
 }
 
-.intergration-section .left-column h2 {
+.integration-section .left-column h2 {
     margin: var(--spacing-xsmall) 0;
 }
 
-.intergration-section .left-column  p.secondary-text {
+.integration-section .left-column  p.secondary-text {
     color: var(--primary-text-color-light);
 }
 
-.intergration-section p {
+.integration-section p {
     padding: var(--spacing-xsmall) 0;
     margin: 0;
     padding: 0;
 }
 
-.intergration-section .left-column .card img {
+.integration-section .left-column .card img {
     margin: var(--spacing-xsmall) 0;
 }
 
-.intergration-section .primary-button {
+.integration-section .primary-button {
     margin: var(--spacing-small) 0;
     background-color: var(--accent-color2);
 }
 
-.intergration-section .primary-button:hover {
+.integration-section .primary-button:hover {
     margin: var(--spacing-small) 0;
     background-color:  var(--primary-color);
 }
 
-.intergration-section .card .secondary-button {
+.integration-section .card .secondary-button {
     padding: var(--spacing-xsmall) 0 0 0;
     color: var(--accent-color2);
    
 }
 
-.intergration-section .card .secondary-button:hover {
+.integration-section .card .secondary-button:hover {
     padding: var(--spacing-xsmall) 0 0 0;
     color: var(--primary-color);
 
@@ -649,7 +675,10 @@ a:hover {
 .swipe-section {
  
     width: 80%;
-    margin: var(--spacing-xlarge) auto;
+    margin: 0 auto;
+    padding-top: calc(var(--spacing-xlarge) * 3);
+    padding-bottom: calc(var(--spacing-xlarge) * 3);
+
 
     display: flex;
     flex-direction: column;
@@ -676,11 +705,33 @@ a:hover {
 }
 
 /* global scale section */
+
+
 .global-scale-section {
-    background-color: var(--accent-color1);
     width: 80%;
-    margin: 0 auto;
+    margin: calc(var(--spacing-xlarge) * 6) auto;
+    position: relative;
 }
+
+
+.global-scale-section::after {
+    /* stripe across the layout */
+    content: "";
+    width: 100vw;
+    height: calc(var(--background-width-size) + calc(var(--neg-large-amount) * 2));
+    padding-top: calc(var(--spacing-xlarge) *  2);
+
+    position: absolute;
+    top: var(--neg-large-amount);
+    left: var(--neg-large-amount);
+    z-index: -1;
+
+
+    background-color: var(--accent-color1);
+    transform: skewY(-5deg);
+}
+
+
 
 .global-scale-section .two-columns {
     justify-content: space-between;
@@ -749,7 +800,7 @@ a:hover {
 .virtual-events-section {
     width: 80%;
     max-width: var(--background-width-size);
-    margin: var(--spacing-xlarge) auto;
+    margin: 0 auto;
     
 
 }
@@ -766,8 +817,9 @@ a:hover {
     box-sizing: border-box;
 }
 
-#parent-left-column h2 {
+#parent-left-column h3 {
     margin: 0;
+    color: var(--primary-text-color-dark)
 }
 
 #parent-left-column .primary-button {
@@ -933,6 +985,7 @@ footer {
     background-color: var(--background-light2);
     margin: 0 auto;
     padding: var(--spacing-xlarge) 0;
+    box-sizing: border-box;
 }
 
 .landing-page-footer {
