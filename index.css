@@ -27,7 +27,21 @@
     --subtitle-size: 1rem;
     --button-size: 1rem;
     --a-size: 1rem;
+
+    /* image size & props */
+
     --card-image-size: 40px;
+
+    --globe-size: 600px;
+    --globe-x-offset: -100px;
+    --globe-y-offset: -100px;
+
+    --avartar-size: 100px;
+
+    --swipe-width-size: 250px;
+    --swipe-height-size: 50px;
+
+
 
     /* heights */
 
@@ -204,7 +218,7 @@ h2 {
 
 h3 {
     font-size: var(--h3-size);
-    letter-spacing: var(--letter-spacing-medium);
+    letter-spacing: var(--letter-spacing-large);
 }
 
 h4 {
@@ -370,7 +384,7 @@ a:hover {
 }
 
 .card {
-    width: 50%;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
@@ -669,6 +683,7 @@ a:hover {
 
 .global-scale-section .two-columns {
     justify-content: space-between;
+    position: relative;
 }
 
 .global-scale-section .left-column {
@@ -678,14 +693,17 @@ a:hover {
 
 .global-scale-section .right-column {
     width: 100%;
-    position: relative;
+   
     /* z-index: -1; */
 }
 
 .global-scale-section .right-column img {
-    width: 500px;
+    /* globe image */
+
+    width: var(--globe-size);
     position: absolute;
-    right: 0;
+    right: var(--globe-x-offset);
+    top: var(--globe-y-offset);
     opacity: .25;
 }
 
@@ -726,3 +744,108 @@ a:hover {
     z-index: 1;
 }
 
+/* virtual events section */
+.virtual-events-section {
+    width: 80%;
+    max-width: var(--background-width-size);
+    margin: var(--spacing-xlarge) auto;
+    
+
+}
+
+.virtual-events-section .two-columns {
+    width: 100%;
+   
+}
+
+.virtual-events-section .two-columns #parent-left-column {
+    /* left column (parent) */
+    width: 50%;
+    padding-right: var(--spacing-small);
+    box-sizing: border-box;
+}
+
+#parent-left-column h2 {
+    margin: 0;
+}
+
+#parent-left-column .primary-button {
+    background-color: var(--primary-color);
+    margin-top: var(--spacing-small);
+}
+
+#parent-left-column .primary-button:hover {
+    background-color: var(--accent-color1);
+}
+
+
+
+.virtual-events-section #swipe-session {
+    /* right-column (parent) */
+    width: 50%;
+    box-sizing: border-box;
+
+    box-shadow: var(--box-shadow-image);
+    border-radius: var(--border-radius);
+    font-weight: var(--font-weight-medium-bold);
+
+}
+
+ .swipe-image-container {
+     /* swipe session wording container */
+     width: 100%;
+     height: 100px;
+
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+
+     margin: var(--spacing-small) 0;
+     box-sizing: border-box;
+
+     background-color: var(--primary-button-hover-color1);
+
+ }
+
+ .swipe-image-container img {
+     /* swipe wording size */
+
+     width: var(--swipe-width-size);
+     height: var(--swipe-height-size);
+     box-sizing: border-box;
+
+
+ }
+
+.virtual-events-section #swipe-session .left-column {
+    /* nested card container, with two avatars */
+    box-sizing: border-box;
+    margin-left: var(--spacing-large);
+    margin-bottom: var(--spacing-medium);
+    
+}
+
+.virtual-events-section .avatar-container {
+    /* avatar container */
+    position: relative;
+    
+}
+
+.virtual-events-section #swipe-session .avatar-container img {
+    /* sessions avatars */
+    width: var(--avartar-size);
+    height: var(--avartar-size);
+    border-radius: 50%;
+  
+    /* position: absolute; */
+}
+
+#swipe-session #avatar2 {
+ 
+    position: absolute;
+    left: 75px;
+    top: 0;
+    z-index: 1;
+
+}
