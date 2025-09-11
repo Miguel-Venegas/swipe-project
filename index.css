@@ -27,6 +27,7 @@
     --subtitle-size: 1rem;
     --button-size: 1rem;
     --a-size: 1rem;
+    --footer-size: .8rem;
 
     /* image size & props */
 
@@ -41,7 +42,7 @@
     --swipe-width-size: 250px;
     --swipe-height-size: 50px;
 
-
+    --footer-icon-size: 20px;
 
     /* heights */
 
@@ -73,7 +74,7 @@
     --accent-color2: #28C6D7;
 
     --background-light1:#F9FAFB;
-    --background-light2: #f7f9fc;
+    --background-light2: #e1e5e9;
     --background-dark:#18181B;
 
     --primary-text-color-light:#FFFFFF;
@@ -923,4 +924,71 @@ section.call-to-action h3 {
 .call-to-action .two-columns .right-column .two-columns button {
     /* secondary buttons inside of right column cards */
     padding-left: 0;
+}
+
+/* footer */
+
+footer {
+    width: 100vw;
+    background-color: var(--background-light2);
+    margin: 0 auto;
+    padding: var(--spacing-xlarge) 0;
+}
+
+.landing-page-footer {
+    /* footer container */
+    /* border: var(--border-props); */
+    width: 80%;
+    margin: 0 auto;
+
+    box-sizing: border-box;
+}
+
+.landing-page-footer .four-column-grid {
+    width: 80%;
+    margin: 0 auto;
+    padding: 0;
+    column-gap: 10%;
+}
+
+.landing-page-footer ul {
+    /* ul */
+    margin-top: var(--spacing-xsmall);
+    padding: 0;
+    
+    list-style: none;
+    
+
+}
+
+.landing-page-footer li {
+    /* li */
+    margin-top: var(--spacing-xsmall);
+    
+}
+
+.default-links .default-icons-container {
+
+   display: flex;
+   flex-direction: row;
+   justify-content: start;
+   align-items: center;
+}
+
+.default-icons-container img {
+    width: var(--footer-icon-size);
+    height: var(--footer-icon-size);
+    padding-right: var(--spacing-xsmall);
+}
+
+.default-links p, .products-links a, .resources-links a, .use-cases-links a {
+    font-size: var(--footer-size);
+    font-weight: var(--font-weight-small-bold);
+    color: var(--secondary-text-dark);
+    opacity: .8;
+
+    margin: 0;
+    padding: 0;
+
+  
 }
