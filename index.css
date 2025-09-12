@@ -737,6 +737,7 @@ a:hover {
 
 
 .global-scale-section {
+    width: 100vw;
     margin: calc(var(--spacing-xlarge) * 6) auto;
     position: relative;
 }
