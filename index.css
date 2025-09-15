@@ -641,7 +641,8 @@ a:hover {
     grid-template-areas: 
     "credit slack slack"
     "phone slack slack"
-    "phone dash dash";
+    "phone dash dash"
+    " . dash dash";
     
     gap: var(--spacing-medium);
 
@@ -655,25 +656,29 @@ a:hover {
 
 #credit {
     grid-area: credit;
-    width: 80%;
+    width: 90%;
+   
 
 }
 
 #slack {
     grid-area: slack;
-    width: 80%;
+    width: 90%;
+ 
 }
 
 #phone {
     grid-area: phone;
-    width: 80%;
+    width: 90%;
+    
 }
 
 #dash {
     grid-area: dash;
-    width: 80%;
+    width: 90%;
     box-shadow: var(--box-shadow-image);
     z-index: 2;
+    
 }
 
 
