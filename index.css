@@ -31,7 +31,7 @@
 
     /* image size & props */
 
-    --hamburger-width: 50px;
+    --hamburger-width: 60px;
     --hamburger-height: 30px;
 
     --card-image-size: 40px;
@@ -130,10 +130,9 @@
     --skew-deg: -2deg;
     --neg-large-amount: -200px;
 
-
-
-
-}
+    --bar-skew: 35deg;
+    --bar-translate: 6px;
+}   
 
 
 * {
@@ -164,6 +163,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
   
 
     font-size: 1.25rem;
@@ -180,6 +180,7 @@ body {
     background-color: var(--primary-color);
     margin: 0;
     padding: 0;
+    
 }
 
 
@@ -230,8 +231,12 @@ body {
     height: 2px;
     margin: 2px;
 
+    
     background-color: var(--primary-text-color-light);
+    transition: all var(--speed-fast) ease;
 }
+
+
 
 .nav-menu li {
     margin: 0 var(--spacing-xsmall);
@@ -260,6 +265,65 @@ body {
 .nav-content .navbar-button:hover {
     background-color: var(--nav-hover-light);
 }
+
+/* nav mobile */
+
+ .nav-mobile-section-container {
+
+    width: 150px;
+    height: 100vh;
+    position: fixed;
+    top: 100px;
+    right: -150px;
+    z-index: 3;
+    align-self: self-end;
+
+    text-transform: capitalize;
+    background-color: whitesmoke;
+    transition: right var(--speed-normal) ease;
+ }
+
+ .nav-mobile-content-container {
+    width: 100%;
+    display: flex;
+    margin-left: var(--spacing-small);
+ }
+
+ .nav-mobile-content-container ul {
+
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+
+    list-style: none;
+   
+
+ }
+
+ .nav-mobile-content-container li {
+
+    margin-bottom: var(--spacing-small);
+ }
+
+ .nav-mobile-content-container a {
+    color: var(--primary-text-color-dark);
+ }
+
+  .nav-mobile-content-container a:hover {
+      color: var(--primary-button-hover-color1);
+  }
+/* add this to sidenavbar to make it appear */
+
+ .nav-mobile-active {
+    right: 0;
+ }
+
 
 /* text styles */
 
@@ -1422,6 +1486,11 @@ a:hover {
     }
     
     /* nav section */
+    section.nav-section {
+        position: fixed;
+        top: 0;
+        z-index: 3;
+    }
     
     .nav-content .nav-menu {
         /* nav ul */
@@ -1443,6 +1512,26 @@ a:hover {
         display: flex;
     }
    
+
+    .moveBar1 {
+        transform: skewY(var(--bar-skew)) translateY(var(--bar-translate)) scaleX(.6);
+        
+    }
+
+    .moveBar2 {
+        transform: scaleX(0);
+    }
+
+    .moveBar3 {
+        
+        transform: skewY(calc(var(--bar-skew) * -1)) translateY(calc(var(--bar-translate) * -1)) scaleX(.6);
+    }
+
+
+
+    /* active mobile nav */
+
+
 
     /* hero styles*/
 
