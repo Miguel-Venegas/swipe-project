@@ -1,7 +1,7 @@
 # Swipe — Responsive Landing Page
 
 🔗 **Live Demo:** https://swipe-project-mocha.vercel.app/  
-📦 **Repository:** https://github.com/Miguel-Venegas/swipe-project
+
 
 A fully responsive, mobile-friendly marketing landing page built with **semantic HTML**, a **CSS design system**, and a small amount of **vanilla JavaScript** for responsive navigation.
 
